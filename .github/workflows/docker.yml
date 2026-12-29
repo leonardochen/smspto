@@ -30,7 +30,8 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          # Keep the port-80 image available until Flux switches to port 8080.
+          tags: ghcr.io/${{ github.repository }}:${{ github.ref_name }}${{ github.ref_name == 'main' && '-static' || '' }}
 
   deploy:
     name: Restart production deployment
